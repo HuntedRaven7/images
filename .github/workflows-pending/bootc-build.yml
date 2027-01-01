@@ -1,0 +1,14 @@
+# Staged: move to .github/workflows/bootc-build.yml (App lacks workflows perm).
+name: bootc-build
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        variant: [fristad, fristad-nvidia, fristad-gaming, fristad-nvidia-gaming]
+    steps:
+      - uses: actions/checkout@v4
+      # Staged in-run: builder -> packages -> base -> final.
+      # No continue-on-error: red means it didn't build. Testing only.
+      - run: bash .github/scripts/bootc-build.sh ${{ matrix.variant }} testing

@@ -1,0 +1,15 @@
+# base / final targets. Packages bind-mounted (no COPY whiteout bloat),
+# common layer digest-pinned via COMMON_IMAGE arg from CI.
+ARG PACKAGES_IMAGE=ghcr.io/huntedraven7/fristad-packages:testing
+ARG COMMON_IMAGE=ghcr.io/huntedraven7/common:testing
+FROM ${PACKAGES_IMAGE} AS packages
+FROM ${COMMON_IMAGE} AS common
+FROM docker.io/library/archlinux:latest AS base
+ARG VARIANT=fristad
+ARG CHANNEL=testing
+COPY build_files/ /build_files/
+RUN --mount=type=bind,from=packages,source=/repo,target=/repo \
+    bash /build_files/scripts/10-install-packages.sh "$VARIANT" "$CHANNEL"
+COPY --from=common / /
+RUN bash /build_files/scripts/20-bootc-layout.sh "$VARIANT"
+FROM base AS final

@@ -1,0 +1,10 @@
+# One GHCR packages layer: scratch /repo, db/manifest layer first.
+# Consumed bind-mounted in-job; unpublished refs are never pulled.
+ARG BUILDER_IMAGE=ghcr.io/huntedraven7/fristad-builder:testing
+FROM ${BUILDER_IMAGE} AS build
+COPY recipes/ /recipes/
+RUN bash /recipes/build.sh
+FROM scratch
+COPY --from=build /repo/db /repo/db
+COPY --from=build /repo/manifest.json /repo/manifest.json
+COPY --from=build /repo /repo
