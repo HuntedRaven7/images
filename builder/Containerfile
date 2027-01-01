@@ -1,0 +1,6 @@
+# Pinned Arch builder toolchain. Pin by digest in builder/image-pin;
+# refresh weekly. Recipes migrate from Fristad packages/ (19 PKGBUILDs).
+ARG BUILDER_BASE=docker.io/library/archlinux:latest
+FROM ${BUILDER_BASE}
+RUN sed -i '/^\[options\]/a DisableSandbox' /etc/pacman.conf \
+ && pacman -Syu --noconfirm --needed base-devel git

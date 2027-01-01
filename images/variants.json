@@ -1,0 +1,13 @@
+{
+  "channel_ci": "testing",
+  "promotion": "stable",
+  "packages_image": "ghcr.io/huntedraven7/fristad-packages",
+  "common_image": "ghcr.io/huntedraven7/common",
+  "bases": ["base", "base-gaming"],
+  "variants": [
+    {"name": "fristad", "base": "base", "kernel": "linux"},
+    {"name": "fristad-nvidia", "base": "base", "kernel": "linux", "nvidia": true},
+    {"name": "fristad-gaming", "base": "base-gaming", "kernel": "linux-cachyos"},
+    {"name": "fristad-nvidia-gaming", "base": "base-gaming", "kernel": "linux-cachyos", "nvidia": true}
+  ]
+}
